@@ -10,7 +10,9 @@ public class SleepingLog {
     public static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yy HH:mm");
     public final ArrayList<SleepingSession> logList = new ArrayList<>();
 
-    public SleepingLog() {}
+    public SleepingLog() {
+
+    }
 
     private void readFileLine(String fileLine) {
         LocalDateTime beginTime = LocalDateTime.parse(fileLine.substring(0, 14), DATE_TIME_FORMATTER);
