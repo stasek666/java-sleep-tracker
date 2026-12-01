@@ -7,10 +7,14 @@ import java.util.stream.Collectors;
 
 public class SleepTrackerApp {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         SleepingLog sleepingLog;
+        if (args.length == 0) {
+            throw new IOException("Не задан путь к файлу!");
+        }
+        String fileNameWithPath = args[0];
         try {
-            sleepingLog = new SleepingLog(SleepTrackerApp.class.getClassLoader().getResource("sleep_log.txt").getPath());
+            sleepingLog = new SleepingLog(fileNameWithPath);
         } catch (IOException e) {
             System.out.println(e.getMessage());
             return;

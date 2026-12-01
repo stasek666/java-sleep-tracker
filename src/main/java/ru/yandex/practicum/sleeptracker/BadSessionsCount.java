@@ -5,7 +5,7 @@ import java.util.function.Function;
 public class BadSessionsCount implements Function<SleepingLog, Long> {
     public Long apply(SleepingLog sleepingLog) {
         return sleepingLog.logList.stream()
-                .filter(sleepingSession -> sleepingSession.sleepingQuality == SleepingQuality.BAD)
+                .filter(sleepingSession -> sleepingSession.sleepingQuality.equals(SleepingQuality.BAD))
                 .count();
     }
 
